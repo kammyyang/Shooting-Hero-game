@@ -406,11 +406,26 @@ class Game {
     }
 
     resetGame() {
+        // 保存當前玩家的金幣和武器
+        let savedCoins = 200; // 預設金幣
+        let savedWeapons = [null, null]; // 預設武器槽
+
+        if (this.player) {
+            savedCoins = this.player.coins;
+            savedWeapons = [...this.player.weapons]; // 複製武器陣列
+        }
+
         this.player = new Player(400, 300);
 
-        // 確保武器系統初始化
+        // 恢復玩家的金幣和武器
+        this.player.coins = savedCoins;
+        this.player.weapons = savedWeapons;
+
+        // 確保武器系統初始化 - 如果沒有任何武器，至少給予預設武器
         if (this.weaponSystem) {
-            this.player.weapons[0] = this.weaponSystem.createWeapon('revolver');
+            if (!this.player.weapons[0]) {
+                this.player.weapons[0] = this.weaponSystem.createWeapon('revolver');
+            }
         }
 
         this.enemies = [];
