@@ -1,0 +1,13 @@
+# 忽略系統檔案
+%USERPROFILE%/
+nul
+*.tmp
+*.log
+
+# 忽略IDE檔案
+.vscode/
+.idea/
+
+# 忽略作業系統檔案
+.DS_Store
+Thumbs.db
